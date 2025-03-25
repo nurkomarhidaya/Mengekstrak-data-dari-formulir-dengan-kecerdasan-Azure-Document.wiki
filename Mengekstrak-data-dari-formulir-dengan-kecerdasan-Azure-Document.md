@@ -241,3 +241,61 @@ JSON
                     ...
 ```
 
+Jelajahi dokumentasi untuk [mulai cepat bahasa yang didukung](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api).
+
+## Memahami skor kepercayaan diri
+
+Jika nilai keyakinan analyzeResult rendah, coba tingkatkan kualitas dokumen input Anda.
+
+Anda ingin memastikan bahwa formulir yang Anda analisis memiliki tampilan yang mirip dengan formulir dalam set pelatihan jika nilai kepercayaan rendah. Jika tampilan formulir bervariasi, pertimbangkan untuk melatih lebih dari satu model, dengan setiap model berfokus pada satu format formulir.
+
+Bergantung pada kasus penggunaan, Anda mungkin menemukan bahwa skor kepercayaan 80% atau lebih tinggi dapat diterima untuk aplikasi berisiko rendah. Untuk kasus yang lebih sensitif, seperti membaca rekam medis atau laporan tagihan, skor 100% direkomendasikan.
+
+# Menggunakan Azure Document Intelligence Studio
+
+Selain SDK dan REST API, layanan Azure Document Intelligence dapat diakses melalui antarmuka pengguna yang disebut Azure Document Intelligence Studio (pratinjau), alat online untuk menjelajahi, memahami, dan mengintegrasikan fitur secara visual dari layanan Azure Document Intelligence. Studio dapat digunakan untuk menganalisis tata letak formulir, mengekstrak data dari model bawaan, dan melatih model kustom.
+
+![image](https://github.com/user-attachments/assets/82a2bc37-6192-459a-b976-f08bc15a10aa)
+
+Azure Document Intelligence Studio saat ini mendukung proyek berikut:
+
+* Model analisis dokumen
+   * Baca: Ekstrak baris teks cetak dan tulisan tangan, kata, lokasi, dan bahasa yang terdeteksi dari dokumen dan gambar.
+   * Tata letak: Ekstrak teks, tabel, tanda pilihan, dan informasi struktur dari dokumen (PDF dan TIFF) dan gambar (JPG, PNG, dan BMP).
+   * Dokumen Umum: Ekstrak pasangan nilai kunci, tanda pilihan, dan entitas dari dokumen.
+* Model bawaan
+* Model khusus
+
+## Membangun proyek model analisis dokumen
+
+Untuk mengekstrak teks, tabel, struktur, pasangan kunci-nilai, dan entitas bernama dengan model analisis dokumen:
+
+* Membuat sumber daya Azure Document Intelligence atau Azure AI Services
+* Pilih "Baca", "Tata Letak", atau "Dokumen Umum" di bawah kategori Model analisis dokumen
+* Analisis dokumen Anda. Anda memerlukan titik akhir dan kunci layanan Azure Document Intelligence atau Azure AI.
+
+## Membuat proyek model bawaan
+
+Untuk mengekstrak data dari formulir umum dengan model bawaan:
+
+* Membuat sumber daya Azure Document Intelligence atau Azure AI Services
+* Pilih salah satu "model bawaan" termasuk W-2, Faktur, Tanda Terima, dokumen ID, asuransi kesehatan, vaksinasi, dan kartu nama.
+* Analisis dokumen Anda. Anda memerlukan titik akhir dan kunci layanan Azure Document Intelligence atau Azure AI.
+
+## Membuat proyek model kustom
+
+Anda dapat menggunakan layanan kustom Azure Document Intelligence Studio untuk seluruh proses pelatihan dan pengujian model kustom.
+
+Saat Anda menggunakan Azure Document Intelligence Studio untuk membangun model kustom, file ocr.json, file labels.json, dan file fields.json yang diperlukan untuk pelatihan secara otomatis dibuat dan disimpan di akun penyimpanan Anda.
+
+Untuk melatih model kustom dan menggunakannya untuk mengekstrak data dengan model kustom:
+
+* Membuat sumber daya Azure Document Intelligence atau Azure AI Services
+* Kumpulkan setidaknya 5-6 contoh formulir untuk pelatihan dan unggah ke penampung akun penyimpanan Anda.
+* Konfigurasikan berbagi sumber daya lintas domain (CORS). CORS memungkinkan Azure Document Intelligence Studio untuk menyimpan file berlabel dalam kontainer penyimpanan Anda.
+* Buat proyek model kustom di Azure Document Intelligence Studio. Anda harus menyediakan konfigurasi yang menghubungkan kontainer penyimpanan dan sumber daya Azure Document Intelligence atau Azure AI Service ke proyek.
+* Gunakan Azure Document Intelligence Studio untuk menerapkan label ke teks.
+* Latih model Anda. Setelah model dilatih, Anda akan menerima ID Model dan Akurasi Rata-rata untuk tag.
+* Uji model Anda dengan menganalisis formulir baru yang tidak digunakan dalam pelatihan.
+
+
