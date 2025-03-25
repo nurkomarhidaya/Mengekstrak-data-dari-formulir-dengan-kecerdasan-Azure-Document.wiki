@@ -137,3 +137,39 @@ ATAU
     * Model saraf kustom adalah model pembelajaran mendalam yang menggabungkan fitur tata letak dan bahasa untuk mengekstrak bidang berlabel secara akurat dari dokumen. Model ini paling baik untuk dokumen semi-terstruktur atau tidak terstruktur.
 
 
+# Menggunakan model Azure Document Intelligence
+
+## Menggunakan API
+
+Untuk mengekstrak data formulir menggunakan model kustom, gunakan fungsi analisis dokumen dari SDK yang didukung, atau REST API, sambil menyediakan ID model (yang dihasilkan selama pelatihan model). Fungsi ini memulai analisis formulir. yang kemudian dapat Anda minta hasilnya untuk mendapatkan analisis.
+
+Contoh kode untuk memanggil model Anda:
+
+```
+string endpoint = "<endpoint>";
+string apiKey = "<apiKey>";
+AzureKeyCredential credential = new AzureKeyCredential(apiKey);
+DocumentAnalysisClient client = new DocumentAnalysisClient(new Uri(endpoint), credential);
+
+string modelId = "<modelId>";
+Uri fileUri = new Uri("<fileUri>");
+
+AnalyzeDocumentOperation operation = await client.AnalyzeDocumentFromUriAsync(WaitUntil.Completed, modelId, fileUri);
+AnalyzeResult result = operation.Value;
+```
+
+```
+endpoint = "YOUR_DOC_INTELLIGENCE_ENDPOINT"
+key = "YOUR_DOC_INTELLIGENCE_KEY"
+
+model_id = "YOUR_CUSTOM_BUILT_MODEL_ID"
+formUrl = "YOUR_DOCUMENT"
+
+document_analysis_client = DocumentAnalysisClient(
+    endpoint=endpoint, credential=AzureKeyCredential(key)
+)
+
+# Make sure your document's type is included in the list of document types the custom model can analyze
+task = document_analysis_client.begin_analyze_document_from_url(model_id, formUrl)
+result = task.result()
+```
