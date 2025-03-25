@@ -129,4 +129,11 @@ Untuk melatih model kustom:
 3. Gunakan fungsi REST API model build (atau metode SDK yang setara).
 4. Gunakan fungsi Get model REST API (atau metode SDK yang setara) untuk mendapatkan ID model terlatih.
 
+ATAU
+
+5. Gunakan Azure Document Intelligence Studio untuk memberi label dan melatih. Ada dua jenis model yang mendasari untuk formulir kustom, model templat kustom, atau model saraf kustom.
+
+    * Model templat kustom secara akurat mengekstrak pasangan nilai kunci, tanda pilihan, tabel, wilayah, dan tanda tangan berlabel dari dokumen. Pelatihan hanya membutuhkan waktu beberapa menit, dan lebih dari 100 bahasa didukung.
+    * Model saraf kustom adalah model pembelajaran mendalam yang menggabungkan fitur tata letak dan bahasa untuk mengekstrak bidang berlabel secara akurat dari dokumen. Model ini paling baik untuk dokumen semi-terstruktur atau tidak terstruktur.
+
 
