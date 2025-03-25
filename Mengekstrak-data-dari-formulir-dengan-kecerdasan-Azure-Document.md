@@ -61,3 +61,12 @@ Azure Document Intelligence terdiri dari layanan berikut:
 
 * Model kustom: model kustom mengekstrak data dari formulir khusus untuk bisnis Anda. Model kustom dapat dilatih melalui [Azure Document Intelligence Studio](https://formrecognizer.appliedai.azure.com/studio).
 
+> Beberapa fitur Azure Document Intelligence sedang dalam pratinjau, pada saat konten ini dibuat, dan akibatnya, fitur dan detail penggunaan mungkin berubah. Anda harus merujuk ke [halaman resmi](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview) untuk informasi terkini.
+
+## Akses layanan dengan SDK pustaka klien atau REST API
+
+Anda dapat mengakses layanan Azure Document Intelligence dengan menggunakan REST API, SDK pustaka klien, dan melalui Azure Document Intelligence Studio untuk mengintegrasikan layanan ke dalam alur kerja atau aplikasi Anda.
+
+> Latihan modul ini berfokus pada SDK Python dan .NET. Layanan REST yang mendasarinya dapat digunakan oleh bahasa apa pun.
+
+Lihat [dokumentasi](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api) untuk panduan memulai cepat tentang semua SDK dan REST API yang tersedia.
