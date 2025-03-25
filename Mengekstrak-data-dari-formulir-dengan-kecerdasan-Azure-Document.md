@@ -145,6 +145,8 @@ Untuk mengekstrak data formulir menggunakan model kustom, gunakan fungsi analisi
 
 Contoh kode untuk memanggil model Anda:
 
+C#
+
 ```
 string endpoint = "<endpoint>";
 string apiKey = "<apiKey>";
@@ -157,6 +159,8 @@ Uri fileUri = new Uri("<fileUri>");
 AnalyzeDocumentOperation operation = await client.AnalyzeDocumentFromUriAsync(WaitUntil.Completed, modelId, fileUri);
 AnalyzeResult result = operation.Value;
 ```
+
+Python
 
 ```
 endpoint = "YOUR_DOC_INTELLIGENCE_ENDPOINT"
