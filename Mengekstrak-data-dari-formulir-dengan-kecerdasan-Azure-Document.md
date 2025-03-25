@@ -122,7 +122,8 @@ Layanan Azure Document Intelligence Azure mendukung pembelajaran mesin yang diaw
 Untuk melatih model kustom:
 
 1. Simpan formulir sampel dalam kontainer blob Azure, bersama dengan file JSON yang berisi informasi bidang tata letak dan label.
-  * Anda dapat menghasilkan file ocr.json untuk setiap formulir sampel menggunakan fungsi dokumen Analisis Azure Document Intelligence. Selain itu, Anda memerlukan satu file fields.json yang menjelaskan bidang yang ingin Anda ekstrak, dan file labels.json untuk setiap contoh formulir yang memetakan bidang ke lokasinya dalam formulir tersebut.
+
+   * Anda dapat menghasilkan file ocr.json untuk setiap formulir sampel menggunakan fungsi dokumen Analisis Azure Document Intelligence. Selain itu, Anda memerlukan satu file fields.json yang menjelaskan bidang yang ingin Anda ekstrak, dan file labels.json untuk setiap contoh formulir yang memetakan bidang ke lokasinya dalam formulir tersebut.
 
 2. Buat URL keamanan akses bersama (SAS) untuk kontainer.
 3. Gunakan fungsi REST API model build (atau metode SDK yang setara).
