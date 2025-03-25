@@ -299,3 +299,12 @@ Untuk melatih model kustom dan menggunakannya untuk mengekstrak data dengan mode
 * Uji model Anda dengan menganalisis formulir baru yang tidak digunakan dalam pelatihan.
 
 
+![image](https://github.com/user-attachments/assets/e2b4f8b0-f36c-499a-ab56-357e69ba1c74)
+
+## Ringkasan
+
+Modul ini berfokus pada layanan bawaan Azure Document Intelligence, layanan kustom, serta SDK pustaka klien serta REST API-nya. Kami juga memperkenalkan Azure Document Intelligence Studio untuk memberi label dan melatih model Anda.
+
+Layanan Azure Document Intelligence dapat diintegrasikan dengan Azure AI Services lainnya. Misalnya, Anda dapat mencoba menggunakan [tutorial ini](https://learn.microsoft.com/en-us/azure/search/cognitive-search-custom-skill-form) dengan Azure Document Intelligence dan Cognitive Search.
+
+Kecerdasan dokumen hanyalah salah satu bagian dari keseluruhan API Visi di Azure AI Services. Layanan Azure Document Intelligence terus berkembang. Anda dapat membaca tentang pembaruan terbaru [di sini](https://learn.microsoft.com/en-us/azure/cognitive-services/form-recognizer/whats-new).
