@@ -70,3 +70,6 @@ Anda dapat mengakses layanan Azure Document Intelligence dengan menggunakan REST
 > Latihan modul ini berfokus pada SDK Python dan .NET. Layanan REST yang mendasarinya dapat digunakan oleh bahasa apa pun.
 
 Lihat [dokumentasi](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api) untuk panduan memulai cepat tentang semua SDK dan REST API yang tersedia.
+
+# Mulai menggunakan Azure Document Intelligence
+
