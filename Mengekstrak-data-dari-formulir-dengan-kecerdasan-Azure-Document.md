@@ -73,3 +73,59 @@ Lihat [dokumentasi](https://learn.microsoft.com/en-us/azure/ai-services/document
 
 # Mulai menggunakan Azure Document Intelligence
 
+Untuk memulai proyek dengan layanan Azure Document Intelligence, Anda perlu menyiapkan yang berikut ini:
+
+* Langganan sumber daya Azure
+* Pilihan file formulir untuk ekstraksi data
+
+## Berlangganan sumber daya
+
+Anda dapat mengakses layanan Azure Document Intelligence melalui:
+
+* Sumber daya Azure AI Service: kunci langganan multi-layanan (digunakan di beberapa Azure AI Services)
+
+atau
+
+* Sumber daya Azure Document Intelligence: kunci langganan layanan tunggal (hanya digunakan dengan Azure AI Service tertentu)
+
+> Buat sumber daya Azure AI Services jika Anda berencana untuk mengakses beberapa layanan Azure AI di bawah satu titik akhir/kunci. Hanya untuk akses Azure Document Intelligence, buat sumber daya Azure Document Intelligence. Harap dicatat bahwa Anda memerlukan sumber daya layanan tunggal jika Anda ingin menggunakan autentikasi Microsoft Entra.
+
+Anda dapat berlangganan layanan di portal Microsoft Azure atau dengan Azure Command Line Interface (CLI). Anda dapat mempelajari selengkapnya tentang perintah CLI [di sini](https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account#commands).
+
+## Memahami persyaratan input file Azure Document Intelligence
+
+Azure Document Intelligence bekerja pada dokumen input yang memenuhi persyaratan berikut:
+
+* Formatnya harus JPG, PNG, BMP, PDF (teks atau dipindai), atau TIFF.
+* Ukuran file harus kurang dari 500 MB untuk tingkat berbayar (S0) dan 4 MB untuk tingkat gratis (F0).
+* Dimensi gambar harus antara 50 x 50 piksel dan 10000 x 10000 piksel.
+* Ukuran total kumpulan data pelatihan harus 500 halaman atau kurang.
+
+Persyaratan input lainnya dapat ditemukan dalam [dokumentasi](https://learn.microsoft.com/en-us/azure/cognitive-services/form-recognizer/overview) untuk model tertentu.
+
+## Memutuskan komponen Azure Document Intelligence apa yang akan digunakan
+
+Setelah Anda mengumpulkan file Anda, putuskan apa yang perlu Anda capai.
+
+* Untuk menggunakan kemampuan OCR untuk menangkap analisis dokumen, gunakan [model Tata Letak](https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/concept-model-overview#layout), [Model Baca](https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/concept-model-overview#read-preview), atau [model Dokumen Umum](https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/concept-model-overview#general-document-preview).
+
+* Untuk membuat aplikasi yang mengekstrak data dari W-2, Faktur, Tanda Terima, dokumen ID, Asuransi kesehatan, vaksinasi, dan kartu nama, gunakan model bawaan. Model-model ini tidak perlu dilatih. Layanan Azure Document Intelligence menganalisis dokumen dan mengembalikan output JSON.
+
+* Untuk membuat aplikasi untuk mengekstrak data dari formulir khusus industri Anda, buat model kustom. Model ini perlu dilatih pada dokumen sampel. Setelah pelatihan, model kustom dapat menganalisis dokumen baru dan mengembalikan output JSON.
+
+# Melatih model kustom
+
+Layanan Azure Document Intelligence Azure mendukung pembelajaran mesin yang diawasi. Anda dapat melatih model kustom dan membuat model komposit dengan dokumen formulir dan dokumen JSON yang berisi bidang berlabel.
+
+![image](https://github.com/user-attachments/assets/82095055-aca8-426a-8e1d-a9c94f8d2a24)
+
+Untuk melatih model kustom:
+
+1. Simpan formulir sampel dalam kontainer blob Azure, bersama dengan file JSON yang berisi informasi bidang tata letak dan label.
+  * Anda dapat menghasilkan file ocr.json untuk setiap formulir sampel menggunakan fungsi dokumen Analisis Azure Document Intelligence. Selain itu, Anda memerlukan satu file fields.json yang menjelaskan bidang yang ingin Anda ekstrak, dan file labels.json untuk setiap contoh formulir yang memetakan bidang ke lokasinya dalam formulir tersebut.
+
+2. Buat URL keamanan akses bersama (SAS) untuk kontainer.
+3. Gunakan fungsi REST API model build (atau metode SDK yang setara).
+4. Gunakan fungsi Get model REST API (atau metode SDK yang setara) untuk mendapatkan ID model terlatih.
+
+
